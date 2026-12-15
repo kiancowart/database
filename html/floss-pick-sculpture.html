@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Physical Object Project: 3ft Floss Pick</title>
+    <link rel="icon" type="image/png" href="../assets/jpg/KCpixportrait.jpg" />
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="../css/detail.css" />
+  </head>
+  <body>
+    <div class="detail-page">
+      <a class="detail-back" href="index.html#physical">← Home</a>
+      <main class="detail-main detail-main--compare">
+        <h1>Physical Object Project: 3ft Floss Pick</h1>
+
+        <figure class="poster-hero" id="final-pick">
+          <figcaption class="poster-compare__label">Final object</figcaption>
+          <button
+            type="button"
+            class="poster-zoom"
+            data-poster-src="../assets/jpg/Floss-Pick-isolated.jpg"
+            data-poster-alt="Isolated studio photo of the finished 3ft Plackers floss pick sculpture"
+            aria-label="Enlarge final floss pick photo"
+          >
+            <img
+              src="../assets/jpg/Floss-Pick-isolated.jpg"
+              alt="Isolated studio photo of the finished 3ft Plackers floss pick sculpture"
+            />
+          </button>
+        </figure>
+
+        <figure class="poster-hero poster-hero--secondary" id="scale-reference">
+          <figcaption class="poster-compare__label">Scale reference</figcaption>
+          <button
+            type="button"
+            class="poster-zoom"
+            data-poster-src="../assets/jpg/Floss-Pick-with-kian.jpg"
+            data-poster-alt="Standing beside the finished 3ft floss pick sculpture for scale"
+            aria-label="Enlarge scale reference photo"
+          >
+            <img
+              src="../assets/jpg/Floss-Pick-with-kian.jpg"
+              alt="Standing beside the finished 3ft floss pick sculpture for scale"
+            />
+          </button>
+        </figure>
+
+        <div class="poster-project-textbox">
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+          </p>
+        </div>
+
+        <section class="project-media-block" aria-label="Templates and scans">
+          <h2 class="poster-compare__label">Templates / scans</h2>
+          <div class="project-media-stack">
+            <button
+              type="button"
+              class="poster-zoom project-media-tile project-media-tile--flat"
+              data-poster-src="../assets/jpg/Floss-Pick-template-3ft.png"
+              data-poster-alt="3ft floss pick build template with dimensions"
+              aria-label="Enlarge 3ft floss pick template"
+            >
+              <img
+                src="../assets/jpg/Floss-Pick-template-3ft.png"
+                alt="3ft floss pick build template with dimensions"
+              />
+            </button>
+            <button
+              type="button"
+              class="poster-zoom project-media-tile project-media-tile--flat"
+              data-poster-src="../assets/jpg/Floss-Pick-template-artboard.png"
+              data-poster-alt="Floss pick scan / artboard template"
+              aria-label="Enlarge floss pick scan template"
+            >
+              <img
+                src="../assets/jpg/Floss-Pick-template-artboard.png"
+                alt="Floss pick scan / artboard template"
+              />
+            </button>
+          </div>
+        </section>
+
+        <div class="poster-project-textbox">
+          <p>
+            Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu libero sit amet quam egestas semper.
+          </p>
+        </div>
+      </main>
+
+      <div class="detail-lightbox" id="posterLightbox" aria-hidden="true" role="dialog" aria-label="Enlarged image">
+        <button type="button" class="detail-lightbox-close" id="posterLightboxClose" aria-label="Close enlarged image">×</button>
+        <figure>
+          <img id="posterLightboxImg" src="" alt="" />
+        </figure>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var lightbox = document.getElementById("posterLightbox");
+        var imgEl = document.getElementById("posterLightboxImg");
+        var closeBtn = document.getElementById("posterLightboxClose");
+        var triggers = document.querySelectorAll(".poster-zoom[data-poster-src]");
+        if (!lightbox || !imgEl || !closeBtn || !triggers.length) return;
+
+        var lastTrigger = null;
+
+        function openFrom(btn) {
+          lastTrigger = btn;
+          imgEl.src = btn.getAttribute("data-poster-src") || "";
+          imgEl.alt = btn.getAttribute("data-poster-alt") || "Enlarged image";
+          lightbox.classList.add("is-open");
+          lightbox.setAttribute("aria-hidden", "false");
+          document.body.style.overflow = "hidden";
+          closeBtn.focus();
+        }
+
+        function close() {
+          lightbox.classList.remove("is-open");
+          lightbox.setAttribute("aria-hidden", "true");
+          document.body.style.overflow = "";
+          imgEl.removeAttribute("src");
+          imgEl.alt = "";
+          if (lastTrigger) lastTrigger.focus();
+        }
+
+        triggers.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            openFrom(btn);
+          });
+        });
+
+        closeBtn.addEventListener("click", close);
+        lightbox.addEventListener("click", function (event) {
+          if (event.target === lightbox) close();
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && lightbox.classList.contains("is-open")) close();
+        });
+      })();
+    </script>
+  </body>
+</html>

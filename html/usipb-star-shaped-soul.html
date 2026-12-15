@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>USIPB Poster Competition: STAR SHAPED SOUL</title>
+    <link rel="icon" type="image/png" href="../assets/jpg/KCpixportrait.jpg" />
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="../css/detail.css" />
+  </head>
+  <body>
+    <div class="detail-page">
+      <a class="detail-back" href="index.html#studio">← Home</a>
+      <main class="detail-main detail-main--compare">
+        <h1>USIPB Poster Competition: STAR SHAPED SOUL</h1>
+
+        <figure class="poster-hero" id="final-hero">
+          <figcaption class="poster-compare__label">Final poster</figcaption>
+          <button
+            type="button"
+            class="poster-zoom"
+            data-poster-src="../assets/jpg/USIPB-star-shaped-soul-final.jpg"
+            data-poster-alt="Final STAR SHAPED SOUL poster for the USIPB competition"
+            aria-label="Enlarge final poster"
+          >
+            <img
+              src="../assets/jpg/USIPB-star-shaped-soul-final.jpg"
+              alt="Final STAR SHAPED SOUL poster for the USIPB competition"
+            />
+          </button>
+        </figure>
+
+        <div class="poster-compare" aria-label="Poster drafts and final in sequence">
+          <figure class="poster-compare__item" id="draft-1">
+            <figcaption class="poster-compare__label">Draft 1</figcaption>
+            <button
+              type="button"
+              class="poster-zoom poster-compare__frame"
+              data-poster-src="../assets/jpg/USIPB-star-shaped-soul-d1.jpg"
+              data-poster-alt="STAR SHAPED SOUL draft 1"
+              aria-label="Enlarge draft 1"
+            >
+              <img
+                src="../assets/jpg/USIPB-star-shaped-soul-d1.jpg"
+                alt="STAR SHAPED SOUL draft 1"
+              />
+            </button>
+          </figure>
+
+          <figure class="poster-compare__item" id="draft-2">
+            <figcaption class="poster-compare__label">Draft 2</figcaption>
+            <button
+              type="button"
+              class="poster-zoom poster-compare__frame"
+              data-poster-src="../assets/jpg/USIPB-star-shaped-soul-d2.jpg"
+              data-poster-alt="STAR SHAPED SOUL draft 2"
+              aria-label="Enlarge draft 2"
+            >
+              <img
+                src="../assets/jpg/USIPB-star-shaped-soul-d2.jpg"
+                alt="STAR SHAPED SOUL draft 2"
+              />
+            </button>
+          </figure>
+
+          <figure class="poster-compare__item" id="draft-3">
+            <figcaption class="poster-compare__label">Draft 3</figcaption>
+            <button
+              type="button"
+              class="poster-zoom poster-compare__frame"
+              data-poster-src="../assets/jpg/USIPB-star-shaped-soul-d3.jpg"
+              data-poster-alt="STAR SHAPED SOUL draft 3"
+              aria-label="Enlarge draft 3"
+            >
+              <img
+                src="../assets/jpg/USIPB-star-shaped-soul-d3.jpg"
+                alt="STAR SHAPED SOUL draft 3"
+              />
+            </button>
+          </figure>
+
+          <figure class="poster-compare__item poster-compare__item--final" id="final-sequence">
+            <figcaption class="poster-compare__label">Final</figcaption>
+            <button
+              type="button"
+              class="poster-zoom poster-compare__frame"
+              data-poster-src="../assets/jpg/USIPB-star-shaped-soul-final.jpg"
+              data-poster-alt="Final STAR SHAPED SOUL poster — sequence view"
+              aria-label="Enlarge final poster"
+            >
+              <img
+                src="../assets/jpg/USIPB-star-shaped-soul-final.jpg"
+                alt="Final STAR SHAPED SOUL poster — sequence view"
+              />
+            </button>
+          </figure>
+        </div>
+
+        <div class="poster-project-textbox">
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+          </p>
+          <p>
+            Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu libero sit amet quam egestas semper. Aenean ultricies mi vitae est. Mauris placerat eleifend leo.
+          </p>
+        </div>
+      </main>
+
+      <div class="detail-lightbox" id="posterLightbox" aria-hidden="true" role="dialog" aria-label="Enlarged poster">
+        <button type="button" class="detail-lightbox-close" id="posterLightboxClose" aria-label="Close enlarged poster">×</button>
+        <figure>
+          <img id="posterLightboxImg" src="" alt="" />
+        </figure>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var lightbox = document.getElementById("posterLightbox");
+        var imgEl = document.getElementById("posterLightboxImg");
+        var closeBtn = document.getElementById("posterLightboxClose");
+        var triggers = document.querySelectorAll(".poster-zoom[data-poster-src]");
+        if (!lightbox || !imgEl || !closeBtn || !triggers.length) return;
+
+        var lastTrigger = null;
+
+        function openFrom(btn) {
+          lastTrigger = btn;
+          imgEl.src = btn.getAttribute("data-poster-src") || "";
+          imgEl.alt = btn.getAttribute("data-poster-alt") || "Enlarged poster";
+          lightbox.classList.add("is-open");
+          lightbox.setAttribute("aria-hidden", "false");
+          document.body.style.overflow = "hidden";
+          closeBtn.focus();
+        }
+
+        function close() {
+          lightbox.classList.remove("is-open");
+          lightbox.setAttribute("aria-hidden", "true");
+          document.body.style.overflow = "";
+          imgEl.removeAttribute("src");
+          imgEl.alt = "";
+          if (lastTrigger) lastTrigger.focus();
+        }
+
+        triggers.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            openFrom(btn);
+          });
+        });
+
+        closeBtn.addEventListener("click", close);
+        lightbox.addEventListener("click", function (event) {
+          if (event.target === lightbox) close();
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && lightbox.classList.contains("is-open")) close();
+        });
+      })();
+    </script>
+  </body>
+</html>

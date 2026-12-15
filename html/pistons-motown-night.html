@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Detroit Pistons Motown Night</title>
+    <link rel="icon" type="image/png" href="../assets/jpg/KCpixportrait.jpg" />
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="../css/detail.css" />
+  </head>
+  <body>
+    <div class="detail-page">
+      <a class="detail-back" href="index.html#studio">← Home</a>
+      <main class="detail-main detail-main--compare">
+        <h1>Detroit Pistons Motown Night</h1>
+
+        <figure class="poster-hero poster-hero--mark" id="final-mark">
+          <figcaption class="poster-compare__label">Final mark</figcaption>
+          <button
+            type="button"
+            class="poster-zoom"
+            data-poster-src="../assets/jpg/Pistons-Motown-final-mark.jpg"
+            data-poster-alt="Detroit Pistons Motown Night final mark"
+            aria-label="Enlarge final mark"
+          >
+            <img
+              src="../assets/jpg/Pistons-Motown-final-mark.jpg"
+              alt="Detroit Pistons Motown Night final mark"
+            />
+          </button>
+        </figure>
+
+        <div class="poster-project-textbox">
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+          </p>
+        </div>
+
+        <section class="project-media-block" aria-label="Apparel mockups">
+          <h2 class="poster-compare__label">Mockups</h2>
+          <div class="project-media-row project-media-row--mockups">
+            <button
+              type="button"
+              class="poster-zoom project-media-tile"
+              data-poster-src="../assets/png/Pistons-Motown-mockups.png"
+              data-poster-alt="Pistons Motown Night apparel mockups — tee, hat, and uniform"
+              aria-label="Enlarge apparel mockups"
+            >
+              <img
+                src="../assets/png/Pistons-Motown-mockups.png"
+                alt="Pistons Motown Night apparel mockups — tee, hat, and uniform"
+              />
+            </button>
+            <button
+              type="button"
+              class="poster-zoom project-media-tile"
+              data-poster-src="../assets/png/Pistons-Motown-bomber.png"
+              data-poster-alt="Pistons Motown Night satin bomber jacket mockup"
+              aria-label="Enlarge bomber jacket mockup"
+            >
+              <img
+                src="../assets/png/Pistons-Motown-bomber.png"
+                alt="Pistons Motown Night satin bomber jacket mockup"
+              />
+            </button>
+          </div>
+        </section>
+
+        <div class="poster-project-textbox">
+          <p>
+            Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu libero sit amet quam egestas semper.
+          </p>
+        </div>
+
+        <section class="project-media-block" aria-label="Motion for jumbotron and strip">
+          <h2 class="poster-compare__label">Motion</h2>
+          <div class="project-media-row project-media-row--videos">
+            <figure class="project-video project-video--jumbo">
+              <figcaption class="poster-compare__label">Jumbotron</figcaption>
+              <video
+                src="../assets/mp4/PistonsJumbo.mp4"
+                controls
+                playsinline
+                muted
+                loop
+                autoplay
+              ></video>
+            </figure>
+            <figure class="project-video project-video--strip">
+              <figcaption class="poster-compare__label">Strip animation</figcaption>
+              <video
+                src="../assets/mp4/PistonsStrip.mp4"
+                controls
+                playsinline
+                muted
+                loop
+                autoplay
+              ></video>
+            </figure>
+          </div>
+        </section>
+
+        <div class="poster-project-textbox">
+          <p>
+            Aenean ultricies mi vitae est. Mauris placerat eleifend leo. Quisque sit amet est et sapien ullamcorper pharetra. Vestibulum erat wisi, condimentum sed, commodo vitae, ornare sit amet, wisi.
+          </p>
+        </div>
+      </main>
+
+      <div class="detail-lightbox" id="posterLightbox" aria-hidden="true" role="dialog" aria-label="Enlarged image">
+        <button type="button" class="detail-lightbox-close" id="posterLightboxClose" aria-label="Close enlarged image">×</button>
+        <figure>
+          <img id="posterLightboxImg" src="" alt="" />
+        </figure>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var lightbox = document.getElementById("posterLightbox");
+        var imgEl = document.getElementById("posterLightboxImg");
+        var closeBtn = document.getElementById("posterLightboxClose");
+        var triggers = document.querySelectorAll(".poster-zoom[data-poster-src]");
+        if (!lightbox || !imgEl || !closeBtn || !triggers.length) return;
+
+        var lastTrigger = null;
+
+        function openFrom(btn) {
+          lastTrigger = btn;
+          imgEl.src = btn.getAttribute("data-poster-src") || "";
+          imgEl.alt = btn.getAttribute("data-poster-alt") || "Enlarged image";
+          lightbox.classList.add("is-open");
+          lightbox.setAttribute("aria-hidden", "false");
+          document.body.style.overflow = "hidden";
+          closeBtn.focus();
+        }
+
+        function close() {
+          lightbox.classList.remove("is-open");
+          lightbox.setAttribute("aria-hidden", "true");
+          document.body.style.overflow = "";
+          imgEl.removeAttribute("src");
+          imgEl.alt = "";
+          if (lastTrigger) lastTrigger.focus();
+        }
+
+        triggers.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            openFrom(btn);
+          });
+        });
+
+        closeBtn.addEventListener("click", close);
+        lightbox.addEventListener("click", function (event) {
+          if (event.target === lightbox) close();
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && lightbox.classList.contains("is-open")) close();
+        });
+      })();
+    </script>
+  </body>
+</html>

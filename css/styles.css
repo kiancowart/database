@@ -409,6 +409,30 @@ a.media-frame {
   background-image: linear-gradient(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.32)), url("../assets/jpg/FINAL4IconsSenses.jpg");
 }
 
+.strip-card--bg-inspo {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.38)), url("../assets/jpg/INSPO-can-mockup.jpg");
+}
+
+.strip-card--bg-usipb {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.42)), url("../assets/jpg/USIPB-star-shaped-soul-final.jpg");
+  background-position: center top;
+}
+
+.strip-card--bg-pistons {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.45)), url("../assets/jpg/Pistons-Motown-final-mark.jpg");
+  background-position: center;
+}
+
+.strip-card--bg-twag {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.4)), url("../assets/png/TWaG-cover.png");
+  background-position: center;
+}
+
+.strip-card--bg-floss-pick {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.35)), url("../assets/jpg/Floss-Pick-isolated.jpg");
+  background-position: center;
+}
+
 .strip-card.strip-card--in-progress {
   display: grid;
   place-items: center;
