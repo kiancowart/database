@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Custom Signage and Design Tender</title>
+    <link rel="icon" type="image/png" href="../assets/jpg/KCpixportrait.jpg" />
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="../css/detail.css" />
+  </head>
+  <body class="signage-detail">
+    <div class="detail-page">
+      <a class="detail-back" href="index.html#studio">← Home</a>
+      <main class="detail-main detail-main--signage">
+        <h1>Custom Signage and Design Tender</h1>
+
+        <div class="signage-pager" id="signagePager">
+          <button
+            type="button"
+            class="signage-pager__arrow signage-pager__arrow--prev"
+            id="signagePrev"
+            aria-label="Previous page"
+          >
+            ‹
+          </button>
+
+          <figure class="signage-pager__stage">
+            <button
+              type="button"
+              class="poster-zoom signage-pager__zoom"
+              id="signageZoom"
+              data-poster-src="../assets/jpg/signage-tender-p07.jpg"
+              data-poster-alt="Custom signage design tender, page 3: entry door signage 1"
+              aria-label="Enlarge page 3"
+            >
+              <img
+                id="signagePageImg"
+                src="../assets/jpg/signage-tender-p07.jpg"
+                alt="Custom signage design tender, page 3: entry door signage 1"
+              />
+            </button>
+            <figcaption class="signage-pager__caption" id="signagePageCaption">
+              Page 3 of 13 · Entry door signage 1
+            </figcaption>
+          </figure>
+
+          <button
+            type="button"
+            class="signage-pager__arrow signage-pager__arrow--next"
+            id="signageNext"
+            aria-label="Next page"
+          >
+            ›
+          </button>
+        </div>
+
+        <div class="detail-copy">
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+          </p>
+          <p>
+            Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu libero sit amet quam egestas semper. Aenean ultricies mi vitae est. Mauris placerat eleifend leo.
+          </p>
+        </div>
+      </main>
+
+      <div class="detail-lightbox" id="posterLightbox" aria-hidden="true" role="dialog" aria-label="Enlarged page">
+        <button type="button" class="detail-lightbox-close" id="posterLightboxClose" aria-label="Close enlarged page">×</button>
+        <figure>
+          <img id="posterLightboxImg" src="" alt="" />
+        </figure>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var pages = [
+          { src: "../assets/jpg/signage-tender-p05.jpg", title: "Materials and colours" },
+          { src: "../assets/jpg/signage-tender-p06.jpg", title: "Typography and iconography" },
+          { src: "../assets/jpg/signage-tender-p07.jpg", title: "Entry door signage 1" },
+          { src: "../assets/jpg/signage-tender-p08.jpg", title: "Entry door signage 2" },
+          { src: "../assets/jpg/signage-tender-p09.jpg", title: "Map" },
+          { src: "../assets/jpg/signage-tender-p10.jpg", title: "Directional signage 1" },
+          { src: "../assets/jpg/signage-tender-p11.jpg", title: "Directional signage 2" },
+          { src: "../assets/jpg/signage-tender-p12.jpg", title: "Destination signage 1" },
+          { src: "../assets/jpg/signage-tender-p13.jpg", title: "Destination signage 2" },
+          { src: "../assets/jpg/signage-tender-p14.jpg", title: "Mural graphic" },
+          { src: "../assets/jpg/signage-tender-p15.jpg", title: "Artwork graphics" },
+          { src: "../assets/jpg/signage-tender-p16.jpg", title: "Bill of quantities" },
+          { src: "../assets/jpg/signage-tender-p17.jpg", title: "Location plan — level 1" },
+        ];
+        var pageCount = pages.length;
+
+        var index = 2;
+        var imgEl = document.getElementById("signagePageImg");
+        var zoomBtn = document.getElementById("signageZoom");
+        var captionEl = document.getElementById("signagePageCaption");
+        var prevBtn = document.getElementById("signagePrev");
+        var nextBtn = document.getElementById("signageNext");
+        var lightbox = document.getElementById("posterLightbox");
+        var lightboxImg = document.getElementById("posterLightboxImg");
+        var closeBtn = document.getElementById("posterLightboxClose");
+        if (!imgEl || !zoomBtn || !captionEl || !prevBtn || !nextBtn || !lightbox || !lightboxImg || !closeBtn) {
+          return;
+        }
+
+        function pageAlt(item, displayPage) {
+          return "Custom signage design tender, page " + displayPage + ": " + item.title.toLowerCase();
+        }
+
+        function showPage(nextIndex) {
+          index = ((nextIndex % pages.length) + pages.length) % pages.length;
+          var item = pages[index];
+          var displayPage = index + 1;
+          var alt = pageAlt(item, displayPage);
+          imgEl.src = item.src;
+          imgEl.alt = alt;
+          zoomBtn.setAttribute("data-poster-src", item.src);
+          zoomBtn.setAttribute("data-poster-alt", alt);
+          zoomBtn.setAttribute("aria-label", "Enlarge page " + displayPage);
+          captionEl.textContent = "Page " + displayPage + " of " + pageCount + " · " + item.title;
+          if (lightbox.classList.contains("is-open")) {
+            lightboxImg.src = item.src;
+            lightboxImg.alt = alt;
+          }
+        }
+
+        function openLightbox() {
+          var item = pages[index];
+          lightboxImg.src = item.src;
+          lightboxImg.alt = pageAlt(item, index + 1);
+          lightbox.classList.add("is-open");
+          lightbox.setAttribute("aria-hidden", "false");
+          document.body.style.overflow = "hidden";
+          closeBtn.focus();
+        }
+
+        function closeLightbox() {
+          lightbox.classList.remove("is-open");
+          lightbox.setAttribute("aria-hidden", "true");
+          document.body.style.overflow = "";
+          lightboxImg.removeAttribute("src");
+          lightboxImg.alt = "";
+          zoomBtn.focus();
+        }
+
+        prevBtn.addEventListener("click", function () {
+          showPage(index - 1);
+        });
+        nextBtn.addEventListener("click", function () {
+          showPage(index + 1);
+        });
+        zoomBtn.addEventListener("click", openLightbox);
+        closeBtn.addEventListener("click", closeLightbox);
+        lightbox.addEventListener("click", function (event) {
+          if (event.target === lightbox) closeLightbox();
+        });
+        document.addEventListener("keydown", function (event) {
+          if (lightbox.classList.contains("is-open")) {
+            if (event.key === "Escape") {
+              closeLightbox();
+            } else if (event.key === "ArrowLeft") {
+              showPage(index - 1);
+            } else if (event.key === "ArrowRight") {
+              showPage(index + 1);
+            }
+            return;
+          }
+          if (event.key === "ArrowLeft") {
+            showPage(index - 1);
+          } else if (event.key === "ArrowRight") {
+            showPage(index + 1);
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

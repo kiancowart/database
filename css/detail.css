@@ -12,7 +12,7 @@
   font-weight: 300;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(245, 245, 245, 0.72);
+  color: var(--muted);
   text-decoration: none;
 }
 
@@ -72,6 +72,73 @@
 
 .detail-main--compare {
   max-width: min(100%, 1080px);
+}
+
+.detail-main--signage {
+  max-width: min(100%, 1320px);
+}
+
+.signage-pager {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(0.55rem, 1.6vw, 1.1rem);
+  align-items: center;
+  margin: 1.25rem 0 2rem;
+}
+
+.signage-pager__arrow {
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(10, 10, 10, 0.75);
+  color: var(--text);
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.signage-pager__arrow:hover,
+.signage-pager__arrow:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+  outline: none;
+}
+
+.signage-pager__stage {
+  margin: 0;
+  min-width: 0;
+}
+
+.signage-pager__zoom {
+  width: 100%;
+}
+
+.signage-pager__zoom img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(78vh, 860px);
+  object-fit: contain;
+  margin: 0 auto;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: #f4f4f4;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.signage-pager__caption {
+  margin-top: 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+}
+
+body.signage-detail .detail-lightbox figure img {
+  background: #f4f4f4;
 }
 
 /* Match hero image column to the same measure as .detail-main (e.g. four senses sheet). */
@@ -198,14 +265,11 @@
 }
 
 .detail-cta {
-  margin-top: 1.75rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  margin-top: 1.25rem;
 }
 
 .detail-cta--inline {
   margin-top: 0.85rem;
-  padding-top: 0.85rem;
 }
 
 .detail-cta a {
@@ -288,6 +352,10 @@
   scroll-margin-top: 88px;
 }
 
+.album-piece:last-of-type {
+  border-bottom: 0;
+}
+
 .album-piece img {
   width: min(100%, 640px);
   display: block;
@@ -363,7 +431,7 @@
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(245, 245, 245, 0.72);
+  color: var(--muted);
 }
 
 .poster-compare__frame {
@@ -392,23 +460,24 @@
   pointer-events: none;
 }
 
-.poster-project-textbox {
-  padding: 1rem 1.1rem;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--muted);
-  font-size: 0.95rem;
-  line-height: 1.65;
+.detail-copy {
+  max-width: 62ch;
   margin: 0 0 1.75rem;
 }
 
-.poster-project-textbox p {
-  margin: 0 0 0.85rem;
-  color: inherit;
+.detail-copy p {
+  color: var(--muted);
+  line-height: 1.65;
+  margin: 0 0 1rem;
 }
 
-.poster-project-textbox p:last-child {
+.detail-copy p:last-child {
   margin-bottom: 0;
+}
+
+.detail-copy + .project-media-block {
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .poster-hero--mark .poster-zoom img {
@@ -420,7 +489,7 @@
 }
 
 .project-media-block {
-  margin: 0 0 1rem;
+  margin: 0 0 1.75rem;
 }
 
 .project-media-block > .poster-compare__label {
@@ -572,5 +641,33 @@
 @media (max-width: 560px) {
   .exercise-card {
     grid-template-columns: 1fr;
+  }
+
+  .signage-pager {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.55rem;
+  }
+
+  .signage-pager__arrow {
+    position: absolute;
+    top: calc(50% - 1.1rem);
+    z-index: 2;
+    width: 40px;
+    height: 40px;
+    font-size: 1.4rem;
+    transform: translateY(-50%);
+  }
+
+  .signage-pager__arrow--prev {
+    left: 0.35rem;
+  }
+
+  .signage-pager__arrow--next {
+    right: 0.35rem;
+  }
+
+  .signage-pager__zoom img {
+    max-height: min(68vh, 640px);
   }
 }
